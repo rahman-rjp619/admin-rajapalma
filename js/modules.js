@@ -13,7 +13,14 @@ R.beranda=async v=>{
  const s=sv&&sv.data;
  v.append(h('div',{class:'kp'},kpi('Hadir hari ini',c.hadir),kpi('Perlu dicek',c.cek),kpi('Izin / sakit / cuti',c.lain),kpi('Menunggu persetujuan',ap.jumlah||0)),
   h('div',{class:'g2'},card('Catatan absensi 14 hari',bars(Object.keys(by).map(d=>({l:d.slice(8),v:by[d]})))),card('Komposisi hari ini',donut([{l:'Hadir',v:c.hadir,c:warna.hadir},{l:'Dicek',v:c.cek,c:warna.cek},{l:'Lainnya',v:c.lain,c:warna.lain}]))),
-  card('Server',s?h('dl',{},h('dt',{},'status'),h('dd',{class:'ok'},'● terhubung'),h('dt',{},'karyawan'),h('dd',{},String(s.karyawan)),h('dt',{},'antrean approval'),h('dd',{},String(s.approvalMenunggu)),h('dt',{},'waktu server'),h('dd',{},String(s.waktu))):h('p',{class:'bad'},'● tidak ada respons dari backend')));
+  card('Server',s
+   ?h('div',{class:'server-grid'},
+      h('div',{class:'server-metric server-status'},h('span',{class:'server-label'},'STATUS'),h('b',{class:'ok'},'● TERHUBUNG')),
+      h('div',{class:'server-metric'},h('span',{class:'server-label'},'KARYAWAN'),h('b',{},String(s.karyawan??'—'))),
+      h('div',{class:'server-metric'},h('span',{class:'server-label'},'ANTREAN APPROVAL'),h('b',{},String(s.approvalMenunggu??'—'))),
+      h('div',{class:'server-metric'},h('span',{class:'server-label'},'WAKTU SERVER'),h('b',{class:'server-time'},String(s.waktu||'—')))
+    )
+   :h('p',{class:'bad server-offline'},'● TIDAK ADA RESPONS DARI BACKEND')));
 };
 
 function formAbsen(r,done){const n=!r;r=r||{tanggal:iso(new Date()),status:'Hadir'};

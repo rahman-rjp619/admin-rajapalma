@@ -73,3 +73,25 @@ Audit ini membandingkan frontend statis (`index.html`, `css/style.css`, `js/*.js
 
 ## Rencana implementasi lanjutan
 Urutan yang disarankan: (1) validasi dan lock payroll, (2) rekonsiliasi fingerprint dan impor, (3) audit trail dan kontrol akses server-side, (4) ekspor dan laporan, (5) notifikasi dan pencarian global, (6) pagination dan optimasi performa.
+
+## Implementasi lanjutan — Payroll Control Center & HR Analytics
+
+### Payroll Control Center
+- Preview payroll dengan ringkasan karyawan, gaji pokok, lembur, dan estimasi total.
+- Pemeriksaan dasar identitas kosong, duplikasi identitas, nominal tidak valid/negatif, dan ketidaksesuaian total.
+- Peringatan ditampilkan sebelum snapshot disimpan; keputusan akhir tetap memerlukan konfirmasi admin.
+- Ekspor hasil preview ke CSV.
+- Tab riwayat snapshot menggunakan endpoint `portalRekapanRiwayatList` dan detail menggunakan `portalRekapanRiwayatDetail` bila respons menyediakan ID yang dikenali.
+- Tidak menambahkan fitur lock/tutup periode atau rollback karena endpoint tersebut belum tersedia dalam daftar `RUTE_` yang diberikan.
+
+### HR Analytics
+- Analitik periode: headcount aktif, komposisi status absensi, jam lembur, antrean approval, estimasi payroll, dan distribusi karyawan per divisi.
+- Daftar pekerja dengan jam lembur tertinggi.
+- Filter divisi dan ekspor CSV.
+- Menggunakan endpoint absensi, lembur, karyawan, preview payroll, divisi, dan approval yang sudah terdaftar.
+
+### Batasan validasi
+- Pemeriksaan payroll di frontend adalah pemeriksaan dasar terhadap data preview, bukan pengganti validasi payroll server-side.
+- Tidak mengklaim kelengkapan fingerprint/absensi, keterlambatan, maupun kehadiran berdasarkan hari kerja karena indikator jadwal dan hasil rekonsiliasi tidak tersedia pada kontrak yang dapat diperiksa.
+- Riwayat/detail snapshot menyesuaikan field yang dikembalikan backend. Tidak ada penghapusan snapshot dari UI karena skema identitas dan dampak endpoint hapus belum dapat diverifikasi.
+- Backend `Code.gs` tidak diubah. Lock payroll, audit trail perubahan payroll, rollback, dan validasi sumber harus diimplementasikan serta diuji di Apps Script sebelum digunakan sebagai kontrol finansial resmi.

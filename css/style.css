@@ -135,3 +135,16 @@ input[type=date],input[type=time]{min-width:0}
  .pulse-dot,.netlamp,.nettrack span,.waitbar,.netcursor{animation:none!important}
  .nettrack span{width:100%;opacity:.6}
 }
+
+
+/* ===== Fix dashboard Server panel: responsive metric tiles ===== */
+.server-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;min-width:0}
+.server-metric{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;min-height:76px;padding:12px 13px;border:1px solid var(--ln);border-top:2px solid var(--c2);border-radius:7px;background:color-mix(in srgb,var(--bg) 72%,var(--s))}
+.server-metric.server-status{border-top-color:var(--ac)}
+.server-label{color:var(--mut);font-size:10px;line-height:1.35;letter-spacing:.08em;overflow-wrap:anywhere}
+.server-metric b{display:block;min-width:0;color:var(--ink);font-size:15px;line-height:1.4;overflow-wrap:anywhere;word-break:break-word}
+.server-metric .ok{color:var(--ac)}.server-metric .server-time{font-size:12px;font-weight:600}
+.server-offline{padding:12px;border:1px solid color-mix(in srgb,var(--er) 45%,var(--ln));border-radius:7px;background:color-mix(in srgb,var(--er) 7%,var(--s))}
+@media(max-width:1100px){.server-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.server-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.server-metric{min-height:68px;padding:10px}.server-metric b{font-size:13px}.server-metric .server-time{font-size:11px}}
+@media(max-width:380px){.server-grid{gap:6px}.server-metric{padding:8px;min-height:64px}.server-label{font-size:9px}}

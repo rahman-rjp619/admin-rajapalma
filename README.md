@@ -17,3 +17,8 @@ Palet warna: matrix, dracula, amber, nord (tombol ◧ di header; tema gelap/tera
 - Detail temuan dan roadmap ada di `AUDIT.md`.
 
 Deploy: unggah ulang seluruh isi folder `rjp-hr-console` ke hosting statis. URL GAS di `js/config.js` dan nama aksi API tetap dipertahankan.
+
+## Modul lanjutan
+- `js/modules3.js` menambahkan Payroll Control Center (validasi dasar preview, snapshot history/detail, ekspor CSV) dan HR Analytics (absensi, headcount, lembur, approval, estimasi payroll).
+- Modul memakai endpoint yang sudah ada pada daftar `RUTE_` Code.gs. Tidak ada perubahan backend pada paket ini.
+- Pemeriksaan payroll frontend tidak sama dengan validasi server-side atau payroll lock. Lakukan verifikasi akhir dengan data uji sebelum operasional.
