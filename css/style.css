@@ -148,3 +148,33 @@ input[type=date],input[type=time]{min-width:0}
 @media(max-width:1100px){.server-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.server-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.server-metric{min-height:68px;padding:10px}.server-metric b{font-size:13px}.server-metric .server-time{font-size:11px}}
 @media(max-width:380px){.server-grid{gap:6px}.server-metric{padding:8px;min-height:64px}.server-label{font-size:9px}}
+
+/* ===== Dashboard layout correction: loading state is separate from page content ===== */
+.route-content{display:block;width:100%;min-width:0;min-height:1px}
+.route-content>.kp{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.route-content>.g2{grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:14px;margin:0 0 14px;align-items:stretch}
+.route-content>.g2>.cd{min-width:0;min-height:100%;padding:16px}
+.route-content>.cd{width:100%;margin:0 0 14px;padding:16px}
+.route-content .kpi{min-height:88px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:14px 16px}
+.route-content .kpi small{font-size:11px;line-height:1.45;letter-spacing:.01em}
+.route-content .kpi b{font-size:26px;line-height:1.15}
+.route-content .server-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.route-content .server-metric{min-height:84px;padding:14px 16px}
+.route-content .server-label{font-size:10px;letter-spacing:.09em;overflow-wrap:normal}
+.route-content .server-metric b{font-size:16px;line-height:1.35;overflow-wrap:anywhere;word-break:normal}
+.route-content .server-metric.server-status b{overflow-wrap:normal;word-break:normal}
+.route-content .server-metric .server-time{font-size:13px}
+@media(max-width:1100px){
+ .route-content>.g2{grid-template-columns:minmax(0,1.4fr) minmax(250px,1fr)}
+ .route-content .server-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ .route-content>.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+ .route-content>.g2{grid-template-columns:minmax(0,1fr);gap:9px;margin-bottom:10px}
+ .route-content>.g2>.cd,.route-content>.cd{padding:12px;margin-bottom:9px}
+ .route-content .kpi{min-height:72px;padding:10px}
+ .route-content .kpi b{font-size:21px}
+ .route-content .server-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .route-content .server-metric{min-height:68px;padding:10px}
+ .route-content .server-metric b{font-size:13px}
+}
