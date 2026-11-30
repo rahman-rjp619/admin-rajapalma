@@ -9,3 +9,11 @@ Static site (tanpa build). Upload seluruh isi folder ke GitHub Pages / Netlify /
 Pastikan Web App Apps Script di-deploy dengan akses "Anyone".
 
 Palet warna: matrix, dracula, amber, nord (tombol ◧ di header; tema gelap/terang lewat ◐). Variabel warna ada di `css/style.css` (bagian bawah).
+
+## Revisi UI mobile & terminal
+- Layout responsif untuk ponsel: navigasi geser horizontal, KPI dua kolom, modal bottom-sheet, dan tabel geser.
+- Overlay request bergaya terminal menampilkan aksi API dan animasi transfer data.
+- Font monospace menggunakan fallback sistem; tidak membutuhkan CDN.
+- Detail temuan dan roadmap ada di `AUDIT.md`.
+
+Deploy: unggah ulang seluruh isi folder `rjp-hr-console` ke hosting statis. URL GAS di `js/config.js` dan nama aksi API tetap dipertahankan.

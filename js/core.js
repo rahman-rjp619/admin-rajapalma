@@ -15,14 +15,24 @@ function modal(title,body,btns=[]){const o=h('div',{class:'ov'}),x=()=>o.remove(
 function bars(d){const m=Math.max(1,...d.map(x=>x.v)),w=100/Math.max(d.length,1);return html('<svg viewBox="0 0 100 46" class="ch">'+d.map((x,i)=>{const k=x.v/m*32;return `<rect x="${i*w+w*.15}" y="${37-k}" width="${w*.7}" height="${k}" rx="1" fill="var(--k${i%4})"/><text x="${i*w+w/2}" y="${35.5-k}" font-size="2.7" text-anchor="middle" fill="var(--ink)">${x.v||''}</text><text x="${i*w+w/2}" y="42" font-size="2.6" text-anchor="middle" fill="var(--mut)">${esc(x.l)}</text>`}).join('')+'</svg>')}
 function donut(p){const t=p.reduce((a,x)=>a+x.v,0);let o=25;const c='<circle cx="21" cy="21" r="15.9155" fill="none" stroke-width="5" ';return h('div',{class:'dw'},html('<svg viewBox="0 0 42 42" class="dn">'+c+'stroke="var(--ln)"/>'+p.map(x=>{const l=t?x.v/t*100:0,s=c+`stroke="${x.c}" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${o}"/>`;o-=l;return s}).join('')+`<text x="21" y="23" text-anchor="middle" font-size="7" fill="var(--ink)">${t}</text></svg>`),h('div',{class:'lg'},p.map(x=>html(`<span><i style="background:${x.c}"></i>${esc(x.l)} ${x.v}</span>`).firstChild)))}
 /* API (jalur backend tidak berubah) */
-async function raw(aksi,param){let r;try{r=await(await fetch(C.GAS_URL,{method:'POST',body:JSON.stringify({aksi,token:S.token,param:param||{}})})).json()}catch(e){throw Error('Gagal terhubung ke server.')}
- if(r&&r.pesan==='SESI_HABIS'){logout(1);throw Error('SESI_HABIS')}return r}
+let __reqAktif=0,__reqTimer=null;
+function terminalLoading(show,label){
+ const el=$('#netload');if(!el)return;
+ if(show){__reqAktif++;el.hidden=false;el.setAttribute('aria-hidden','false');el.querySelector('[data-load-label]').textContent=label||'MENGUNDUH DATA';el.querySelector('[data-load-count]').textContent=String(__reqAktif).padStart(2,'0');}
+ else{__reqAktif=Math.max(0,__reqAktif-1);if(!__reqAktif){clearTimeout(__reqTimer);__reqTimer=setTimeout(()=>{if(!__reqAktif){el.hidden=true;el.setAttribute('aria-hidden','true')}},180); }else el.querySelector('[data-load-count]').textContent=String(__reqAktif).padStart(2,'0');}
+}
+async function raw(aksi,param){
+ terminalLoading(true,'REQUEST '+String(aksi||'').toUpperCase());
+ try{let r;try{r=await(await fetch(C.GAS_URL,{method:'POST',body:JSON.stringify({aksi,token:S.token,param:param||{}})})).json()}catch(e){throw Error('Gagal terhubung ke server.')}
+  if(r&&r.pesan==='SESI_HABIS'){logout(1);throw Error('SESI_HABIS')}return r;
+ }finally{terminalLoading(false)}
+}
 async function api(aksi,param){const r=await raw(aksi,param);if(!r||!r.ok)throw Error((r&&r.pesan)||'Permintaan gagal.');return r}
 /* Sesi & kerangka */
 const NAV=[['beranda','Beranda'],['absensi','Absensi'],['karyawan','Karyawan'],['lembur','Lembur'],['rekapan','Rekapan'],['approval','Persetujuan'],['akun','Akun']];
 function logout(expired){const t=S.token;S.token=null;sessionStorage.removeItem(C.KEY);if(t)fetch(C.GAS_URL,{method:'POST',body:JSON.stringify({aksi:'keluar',token:t,param:{}})}).catch(()=>{});$('#app').hidden=true;$('#login').hidden=false;$('#err').textContent=expired?'Sesi habis. Silakan masuk lagi.':'';$('#view').replaceChildren()}
 function bukaApp(){$('#login').hidden=true;$('#app').hidden=false;$('#nav').replaceChildren(...NAV.map(n=>h('a',{href:'#'+n[0],'data-id':n[0]},n[1])));route()}
-async function route(){const[p,sub]=location.hash.slice(1).split('/'),id=R[p]?p:'beranda';document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));const v=$('#view'),box=h('div',{},h('p',{class:'mut'},'Memuat…'));v.replaceChildren(h('h2',{},'~/'+id+(sub&&R[p]?'/'+sub:'')),box);v.scrollTop=0;try{box.replaceChildren();await R[id](box,sub)}catch(e){if(e.message!=='SESI_HABIS'){box.replaceChildren(h('p',{class:'err'},e.message))}}}
+async function route(){const[p,sub]=location.hash.slice(1).split('/'),id=R[p]?p:'beranda';document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));const v=$('#view'),box=h('div',{class:'terminal-wait'},h('span',{class:'pulse-dot'}),h('span',{},'INITIALIZING MODULE'),h('span',{class:'waitbar'},'[■■■□□□□□□□]'));v.replaceChildren(h('h2',{},'~/'+id+(sub&&R[p]?'/'+sub:'')),box);v.scrollTop=0;try{await R[id](box,sub);const w=box.querySelector('.terminal-wait');if(w)w.remove()}catch(e){if(e.message!=='SESI_HABIS'){box.replaceChildren(h('p',{class:'err'},e.message))}}}
 function boot(){
  const tick=()=>{$('#clock').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'medium',hour12:false}).format(new Date())};tick();setInterval(tick,1000);
  $('#th').onclick=()=>{const t=document.documentElement.dataset.t==='dark'?'light':'dark';document.documentElement.dataset.t=t;try{localStorage.t=t}catch(e){}};
