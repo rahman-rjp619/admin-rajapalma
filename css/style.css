@@ -178,3 +178,63 @@ input[type=date],input[type=time]{min-width:0}
  .route-content .server-metric{min-height:68px;padding:10px}
  .route-content .server-metric b{font-size:13px}
 }
+
+
+/* ===== Mobile tab labels: wrap within flexible tab surfaces ===== */
+@media(max-width:800px){
+ .tabs{display:flex;flex-wrap:wrap;overflow:visible;gap:7px;width:100%;min-width:0;padding:0 0 3px}
+ .tabs .b{flex:1 1 125px;min-width:0;max-width:100%;height:auto;min-height:40px;padding:8px 10px;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-align:center;line-height:1.35}
+ .tabs>*{min-width:0;max-width:100%}
+ nav{min-width:0;max-width:100%}
+ nav a{white-space:normal;overflow-wrap:anywhere;max-width:45vw;text-align:center;line-height:1.3}
+}
+@media(max-width:380px){
+ .tabs{gap:6px}
+ .tabs .b{flex-basis:105px;padding:8px 7px;font-size:11px}
+}
+
+/* ===== Refined terminal palette: softer contrast, calmer accents ===== */
+[data-t=dark][data-p=matrix]{--bg:#151b19;--s:#1d2622;--ink:#dce8df;--mut:#91a69a;--ln:#34443b;--ac:#83b99a;--wr:#c9ad78;--er:#d58d87;--c2:#8eabb0;--c3:#c2ae86;--c4:#a99bbd}
+[data-t=dark][data-p=dracula]{--bg:#20212a;--s:#292b36;--ink:#e6e3ed;--mut:#aaa8ba;--ln:#414353;--ac:#a4c49a;--c2:#91b8c4;--c3:#d0b38a;--c4:#c29ab5;--wr:#d0b38a;--er:#d58d91}
+[data-t=dark][data-p=amber]{--bg:#211d18;--s:#2c261f;--ink:#eee2d0;--mut:#b5a48c;--ln:#4a4033;--ac:#d2ad72;--c2:#c49a82;--c3:#d5bd8a;--c4:#b69aaa;--wr:#d5bd8a;--er:#d18e82}
+[data-t=dark][data-p=nord]{--bg:#272e38;--s:#323b48;--ink:#e3e8ed;--mut:#aab6c3;--ln:#485565;--ac:#a9c2a0;--c2:#9bbfca;--c3:#d1bd91;--c4:#b7a6c7;--wr:#d1bd91;--er:#d18f91}
+[data-t=light][data-p=matrix]{--bg:#eef2ef;--s:#f8faf8;--ink:#26362d;--mut:#718177;--ln:#d4ded7;--ac:#628d70;--wr:#a9854f;--er:#b96f69;--c2:#6f9298;--c3:#a58d63;--c4:#8d7d9e}
+[data-t=light][data-p=dracula]{--bg:#f0eff4;--s:#faf9fc;--ink:#302f3b;--mut:#777587;--ln:#dcd9e5;--ac:#72936e;--wr:#a58a58;--er:#b96f79;--c2:#6d929f;--c3:#a58a68;--c4:#a27d9a}
+[data-t=light][data-p=amber]{--bg:#f4f0e9;--s:#fcfaf6;--ink:#40372c;--mut:#8e806d;--ln:#e2d9cb;--ac:#a9824e;--wr:#a88c55;--er:#b66f64;--c2:#a27d69;--c3:#ad965f;--c4:#987b8d}
+[data-t=light][data-p=nord]{--bg:#edf1f4;--s:#f8fafb;--ink:#303b48;--mut:#778696;--ln:#d6dfe7;--ac:#78956f;--wr:#a68d59;--er:#b66f76;--c2:#7199a8;--c3:#a68e64;--c4:#9483a6}
+
+/* Header controls: compact, consistent outline icons */
+header .head-icon,header .head-exit{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:36px;min-height:36px;padding:6px 9px;border-radius:9px;background:color-mix(in srgb,var(--bg) 65%,var(--s));color:var(--mut);border-color:var(--ln)}
+header .head-icon:hover,header .head-exit:hover{color:var(--ac);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--s))}
+header .head-icon svg,header .head-exit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header .head-exit{padding-inline:12px;color:var(--mut)}
+header .head-exit span{font-size:11px}
+
+/* Softer animated Linux-style data transfer panel */
+.netload{background:color-mix(in srgb,var(--bg) 76%,#080d12 24%);backdrop-filter:blur(8px);animation:loadFadeIn .22s ease-out both}
+.netpanel{position:relative;overflow:hidden;width:min(440px,100%);padding:19px 20px 16px;border:1px solid color-mix(in srgb,var(--ac) 58%,var(--ln));border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--s) 96%,var(--ac) 4%),var(--s));box-shadow:0 22px 70px #0005,0 0 0 1px color-mix(in srgb,var(--ac) 9%,transparent);animation:loadPanelIn .38s cubic-bezier(.2,.8,.2,1) both}
+.netpanel::before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--ac),var(--c2),transparent);opacity:.85}
+.nethead{font-size:10px;letter-spacing:.09em;padding-bottom:13px}
+.netlamp{width:7px;height:7px;box-shadow:0 0 9px color-mix(in srgb,var(--ac) 40%,transparent);animation:lampBreath 1.8s ease-in-out infinite}
+.netstate{font-size:9px;letter-spacing:.08em}
+.netcmd{display:flex;align-items:center;gap:8px;min-height:56px;padding:13px 0 15px;font-size:11px;letter-spacing:.025em}
+.netprompt{color:var(--c2);white-space:nowrap}
+.netcmd b{color:var(--ink);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.netcursor{color:var(--ac);margin-left:-5px}
+.netprogress{display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:center;gap:12px}
+.nettrack{height:7px;border-radius:99px;background:color-mix(in srgb,var(--ln) 82%,var(--bg));overflow:hidden}
+.nettrack span{width:8%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--c2),var(--ac));box-shadow:0 0 12px color-mix(in srgb,var(--ac) 24%,transparent);animation:loadGlow 1.7s ease-in-out infinite alternate;transition:width .16s ease-out}
+.netprogress>b{font-size:11px;color:var(--ac);text-align:right;font-variant-numeric:tabular-nums}
+.netfoot{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--ln) 75%,transparent);font-size:9px;letter-spacing:.045em}
+.netfoot b{font-size:9px;color:var(--c2)}
+.net-orbit{display:flex;gap:4px;position:absolute;right:20px;top:55px;opacity:.35}
+.net-orbit i{display:block;width:3px;height:3px;border-radius:50%;background:var(--ac);animation:orbitPulse 1.2s ease-in-out infinite}
+.net-orbit i:nth-child(2){animation-delay:.18s}.net-orbit i:nth-child(3){animation-delay:.36s}
+.netload.is-done .netpanel{border-color:var(--ac)}.netload.is-done .nettrack span{animation:none;filter:saturate(.7)}.netload.is-done .netlamp{animation:none}
+@keyframes loadFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes loadPanelIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lampBreath{50%{opacity:.55;box-shadow:0 0 3px transparent}}
+@keyframes loadGlow{from{filter:brightness(.9)}to{filter:brightness(1.12)}}
+@keyframes orbitPulse{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:800px){header .head-icon,header .head-exit{min-width:36px;min-height:36px;padding:6px 8px}.netpanel{padding:17px 16px}.netcmd{min-height:50px}}
+@media(prefers-reduced-motion:reduce){.netload,.netpanel,.netlamp,.net-orbit i,.nettrack span{animation:none!important}.nettrack span{transition:none}}
